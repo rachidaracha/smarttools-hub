@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة النسبة المئوية والخصومات | SmartTools Hub</title>
+<meta name="description" content="احسب النسبة المئوية لأي رقم، وقيمة الخصم، ونسبة الزيادة أو النقصان بسهولة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">SmartTools Hub</a>
+<nav><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a></nav></header>
+<main>
+<div class="card">
+<h1>حاسبة النسبة المئوية</h1>
+<h2>كم يساوي X% من Y؟</h2>
+<input type="number" id="a1" placeholder="النسبة X">
+<input type="number" id="b1" placeholder="الرقم Y">
+<button onclick="f1()">احسب</button>
+<div class="result" id="r1"></div>
+<h2>الرقم X يمثل كم % من Y؟</h2>
+<input type="number" id="a2" placeholder="الرقم X">
+<input type="number" id="b2" placeholder="الرقم Y">
+<button onclick="f2()">احسب</button>
+<div class="result" id="r2"></div>
+<h2>السعر بعد الخصم</h2>
+<input type="number" id="a3" placeholder="السعر الأصلي">
+<input type="number" id="b3" placeholder="نسبة الخصم %">
+<button onclick="f3()">احسب</button>
+<div class="result" id="r3"></div>
+</div>
+<div class="ad"><!-- مكان إعلان AdSense --></div>
+<div class="card">
+<h2>كيف تحسب النسبة المئوية؟</h2>
+<p>لحساب X% من رقم Y اضرب Y في X ثم اقسم على 100. مثلاً 20% من 150 تساوي 150 × 20 ÷ 100 = 30.</p>
+<h2>حساب الخصومات</h2>
+<p>إذا كان سعر منتج 200 وعليه خصم 25%، فقيمة الخصم 50 والسعر النهائي 150. تفيدك الأداة أثناء التسوق وفي العروض والتخفيضات.</p>
+<h2>أسئلة شائعة</h2>
+<p><b>هل تقبل الأداة الأرقام العشرية؟</b><br>نعم، يمكنك إدخال أي رقم عشري.</p>
+</div>
+</main>
+<footer><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><p>© 2026 SmartTools Hub</p></footer>
+<script>
+function g(i){return parseFloat(document.getElementById(i).value)}
+function r2(x){return Math.round(x*100)/100}
+function f1(){var a=g('a1'),b=g('b1');document.getElementById('r1').textContent=(isNaN(a)||isNaN(b))?'أدخل الرقمين':'النتيجة: '+r2(a*b/100)}
+function f2(){var a=g('a2'),b=g('b2');document.getElementById('r2').textContent=(isNaN(a)||isNaN(b)||b===0)?'أدخل رقمين صحيحين':'النتيجة: '+r2(a/b*100)+'%'}
+function f3(){var a=g('a3'),b=g('b3');document.getElementById('r3').textContent=(isNaN(a)||isNaN(b))?'أدخل الرقمين':'قيمة الخصم: '+r2(a*b/100)+' | السعر النهائي: '+r2(a-a*b/100)}
+</script>
+</body>
+</html>

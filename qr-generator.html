@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مولد رمز QR مجاني أونلاين | SmartTools Hub</title>
+<meta name="description" content="أنشئ رمز QR لأي رابط أو نص أو رقم هاتف مجاناً وحمّله كصورة.">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header><a class="logo" href="index.html">SmartTools Hub</a>
+<nav><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a></nav></header>
+<main>
+<div class="card">
+<h1>مولد رمز QR</h1>
+<input id="t" placeholder="الصق الرابط أو النص هنا">
+<button onclick="gen()">أنشئ الرمز</button>
+<div id="q" style="margin-top:16px;display:flex;justify-content:center"></div>
+<p style="text-align:center">اضغط مطولاً على الرمز لحفظه كصورة.</p>
+</div>
+<div class="ad"><!-- مكان إعلان AdSense --></div>
+<div class="card">
+<h2>ما هو رمز QR؟</h2>
+<p>رمز QR هو صورة مربعة تحتوي على معلومات مثل رابط موقع أو نص أو رقم هاتف، ويمكن قراءتها بسرعة بكاميرا الهاتف دون الحاجة لكتابة أي شيء.</p>
+<h2>طريقة الاستخدام</h2>
+<p>اكتب الرابط أو النص، اضغط «أنشئ الرمز»، ثم احفظ الصورة واستخدمها في بطاقة عملك أو منشوراتك أو قائمة مطعمك.</p>
+<h2>أسئلة شائعة</h2>
+<p><b>هل الرمز يبقى صالحاً دائماً؟</b><br>نعم، فهو يحمل المعلومات نفسها ولا ينتهي.</p>
+</div>
+</main>
+<footer><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><p>© 2026 SmartTools Hub</p></footer>
+<script>
+function gen(){
+var v=document.getElementById('t').value.trim(),q=document.getElementById('q');
+q.innerHTML='';
+if(!v)return;
+new QRCode(q,{text:v,width:240,height:240});
+}
+</script>
+</body>
+</html>

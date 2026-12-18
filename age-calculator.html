@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة العمر بالسنوات والأشهر والأيام | SmartTools Hub</title>
+<meta name="description" content="احسب عمرك بدقة بالسنوات والأشهر والأيام، واعرف كم يتبقى على عيد ميلادك القادم.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">SmartTools Hub</a>
+<nav><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a></nav></header>
+<main>
+<div class="card">
+<h1>حاسبة العمر</h1>
+<label>تاريخ الميلاد</label>
+<input type="date" id="d">
+<button onclick="calc()">احسب عمري</button>
+<div class="result" id="r"></div>
+</div>
+<div class="ad"><!-- مكان إعلان AdSense --></div>
+<div class="card">
+<h2>كيف تعمل حاسبة العمر؟</h2>
+<p>اختر تاريخ ميلادك ثم اضغط على «احسب عمري». تعرض الأداة عمرك بالسنوات والأشهر والأيام بدقة، مع عدد الأيام التي عشتها وعدد الأيام المتبقية حتى عيد ميلادك القادم.</p>
+<h2>متى نحتاج لحساب العمر؟</h2>
+<p>عند ملء استمارات التسجيل والوظائف والمنح الدراسية، أو للتأكد من استيفاء شرط السن، أو ببساطة لمعرفة كم عشنا من الأيام.</p>
+<h2>أسئلة شائعة</h2>
+<p><b>هل النتيجة دقيقة؟</b><br>نعم، تعتمد على تاريخ اليوم في جهازك.</p>
+</div>
+</main>
+<footer><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><p>© 2026 SmartTools Hub</p></footer>
+<script>
+function calc(){
+var v=document.getElementById('d').value,r=document.getElementById('r');
+if(!v){r.textContent='اختر تاريخ الميلاد أولاً';return}
+var b=new Date(v),n=new Date();
+if(b>n){r.textContent='التاريخ في المستقبل';return}
+var y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+var days=Math.floor((n-b)/86400000);
+var nx=new Date(n.getFullYear(),b.getMonth(),b.getDate());
+if(nx<=n)nx.setFullYear(n.getFullYear()+1);
+var left=Math.ceil((nx-n)/86400000);
+r.innerHTML='عمرك: '+y+' سنة و '+m+' شهر و '+d+' يوم<br>عدد الأيام: '+days+'<br>يتبقى على عيد ميلادك: '+left+' يوم';
+}
+</script>
+</body>
+</html>

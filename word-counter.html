@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عداد الكلمات والأحرف أونلاين مجاناً | SmartTools Hub</title>
+<meta name="description" content="أداة مجانية لحساب عدد الكلمات والأحرف والجمل والفقرات في أي نص عربي أو إنجليزي بشكل فوري.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html">SmartTools Hub</a>
+<nav><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a></nav></header>
+<main>
+<div class="card">
+<h1>عداد الكلمات والأحرف</h1>
+<textarea id="t" placeholder="اكتب أو الصق نصك هنا..."></textarea>
+<div class="grid">
+<div class="stat"><b id="w">0</b>كلمات</div>
+<div class="stat"><b id="c">0</b>أحرف</div>
+<div class="stat"><b id="c2">0</b>بدون مسافات</div>
+<div class="stat"><b id="s">0</b>جمل</div>
+<div class="stat"><b id="p">0</b>فقرات</div>
+</div>
+</div>
+<div class="ad"><!-- مكان إعلان AdSense --></div>
+<div class="card">
+<h2>كيف تستخدم عداد الكلمات؟</h2>
+<p>اكتب نصك أو الصقه في المربع أعلاه، وستظهر النتائج فوراً دون الحاجة للضغط على أي زر. تحسب الأداة عدد الكلمات والأحرف مع المسافات وبدونها وعدد الجمل والفقرات، وتدعم النصوص العربية والإنجليزية.</p>
+<h2>لماذا تحتاج إلى عداد كلمات؟</h2>
+<p>يفيد الكاتب والطالب وصاحب المدونة في احترام الحد المطلوب للمقالات والأبحاث، ولتحسين المقالات لمحركات البحث، ولكتابة منشورات تناسب حدود الأحرف في مواقع التواصل.</p>
+<h2>أسئلة شائعة</h2>
+<p><b>هل النص الذي أكتبه محفوظ؟</b><br>لا. كل الحسابات تتم داخل متصفحك ولا يُرسل نصك إلى أي خادم.</p>
+<p><b>هل الأداة مجانية؟</b><br>نعم، مجانية بالكامل وبدون تسجيل.</p>
+</div>
+</main>
+<footer><a href="about.html">من نحن</a><a href="contact.html">اتصل بنا</a><a href="privacy.html">سياسة الخصوصية</a><p>© 2026 SmartTools Hub</p></footer>
+<script>
+var t=document.getElementById('t');
+t.addEventListener('input',function(){
+var v=t.value,tr=v.trim();
+document.getElementById('w').textContent=tr?tr.split(/\s+/).length:0;
+document.getElementById('c').textContent=v.length;
+document.getElementById('c2').textContent=v.replace(/\s/g,'').length;
+document.getElementById('s').textContent=tr?(tr.split(/[.!?؟]+/).filter(function(x){return x.trim()}).length):0;
+document.getElementById('p').textContent=tr?(tr.split(/\n+/).filter(function(x){return x.trim()}).length):0;
+});
+</script>
+</body>
+</html>
